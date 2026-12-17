@@ -229,6 +229,15 @@
   .submit-btn{ background:var(--accent); color:#FCFAF4; border:none; border-radius:4px; padding:17px; font-size:14.5px; font-weight:800; letter-spacing:.02em; font-family:inherit; cursor:pointer; transition:background .18s, opacity .18s; }
   .submit-btn:hover:not(:disabled){ background:var(--accent-deep); }
   .submit-btn:disabled{ background:var(--tint-deep); color:var(--muted); cursor:not-allowed; }
+  .sched{ border:1px solid var(--accent); border-radius:6px; background:var(--paper); padding:18px 18px 16px; }
+  .sched-h{ display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:800; color:var(--ink); margin-bottom:12px; }
+  .sched-h::before{ content:'※'; color:var(--accent-deep); }
+  .sched ul{ list-style:none; display:flex; flex-direction:column; gap:9px; margin-bottom:12px; }
+  .sched li{ position:relative; padding-left:16px; font-size:13px; line-height:1.65; color:var(--body); text-wrap:pretty; }
+  .sched li::before{ content:''; position:absolute; left:2px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  .sched li b{ color:var(--ink); font-weight:700; }
+  .sched li.warn b{ color:#B4532A; }
+  .sched p{ font-size:12.5px; line-height:1.7; color:var(--body); padding-top:12px; border-top:1px solid var(--line); text-wrap:pretty; }
   .legal{ font-size:11.5px; line-height:1.75; color:var(--muted); margin-top:18px; text-align:center; text-wrap:pretty; }
   .form-done{ display:none; text-align:center; padding:30px 8px; }
   .form-done .fd-check{ font-family:var(--serif); font-style:normal; font-size:48px; color:var(--accent); margin-bottom:14px; line-height:1; }
@@ -478,7 +487,7 @@
     <div class="sec-head"><div class="top"><span class="no"></span><span class="label">Apply</span></div><h2>캠페인 신청하기</h2></div>
     <div class="apply">
       <div id="formWrap">
-        <p class="apply-intro">마감 없이 <strong>상시 모집</strong>되며, 촬영·방문 일정은 선정 후 1:1로 협의합니다. 2차 활용 동의 후 제출이 가능하고, 선정 결과는 개별 안내드립니다.</p>
+        <p class="apply-intro">마감 없이 <strong>상시 모집</strong>되며, 촬영·방문 일정은 선정 후 1:1로 협의합니다. 필수 동의사항(일정 변경·취소 규정, 2차 활용) 동의 후 제출이 가능하고, 선정 결과는 개별 안내드립니다.</p>
         <form class="form" id="applyForm" onsubmit="submitForm(event)">
           <input type="hidden" name="product" value="휴니드 스킨부스터">
           <div class="field"><label>이름 <span class="star">*</span></label><input type="text" name="name" required autocomplete="name" placeholder="홍길동"></div>
@@ -494,8 +503,21 @@
               <div class="pref-row"><span class="pref-rank">3rd</span><select class="pd" name="d3" aria-label="3순위 날짜"><option value="">날짜 선택</option></select><select class="pt" name="t3" aria-label="3순위 시간"><option value="">시간</option></select></div>
             </div>
           </div>
+          <div class="sched" id="schedPolicy">
+            <div class="sched-h">모집 시 필수 동의사항</div>
+            <ul>
+              <li>방문 예정일 <b>2주 전까지</b>는 일정 변경이 가능합니다.</li>
+              <li>방문 예정일 <b>1주 전부터</b>는 부득이한 사유에 한해 확인 후 일정 조율이 가능합니다.</li>
+              <li class="warn">방문 예정일 <b>3일 전부터</b>는 일정 변경 및 취소 시 <b>위약금이 발생</b>할 수 있습니다.</li>
+            </ul>
+            <p>전문의의 진료 일정이 사전에 확정되는 만큼, 일방적인 일정 변경 및 취소는 지양해 주시기 바랍니다. 위 내용을 충분히 숙지하신 후 일정 준수가 가능하신 분에 한해 신청 부탁드립니다.</p>
+          </div>
+          <label class="consent" for="consentSched">
+            <input type="checkbox" id="consentSched" name="consentSched" onchange="consentToggle()">
+            <span><b>[필수] 일정 변경·취소 규정 동의</b> — 위 필수 동의사항을 충분히 숙지했으며, 확정된 방문 일정을 준수하겠습니다.</span>
+          </label>
           <label class="consent" for="consent">
-            <input type="checkbox" id="consent" name="consent" onchange="consentToggle(this)">
+            <input type="checkbox" id="consent" name="consent" onchange="consentToggle()">
             <span><b>[필수] 2차 활용 동의</b> — 제작한 콘텐츠가 ID 피부과의 광고·공식 채널(인스타그램, 홈페이지 등)에 재사용되는 것에 동의합니다. 업로드 후 최소 3개월간 게시물을 유지합니다.</span>
           </label>
           <button type="submit" class="submit-btn" id="submitBtn" disabled>신청하기</button>
@@ -581,7 +603,7 @@ function prefVal(n){
   var f = document.getElementById('applyForm').elements, dv = f['d'+n].value, tv = f['t'+n].value;
   return dv && tv ? dv + ' ' + tv : '';
 }
-function consentToggle(cb){ document.getElementById('submitBtn').disabled = !cb.checked; }
+function consentToggle(){ document.getElementById('submitBtn').disabled = !(document.getElementById('consent').checked && document.getElementById('consentSched').checked); }
 function goApply(){ document.getElementById('apply').scrollIntoView({ behavior:'smooth', block:'start' }); }
 function fmtPhone(el){
   var v = el.value.replace(/\D/g,'').slice(0,11);
@@ -605,13 +627,14 @@ function fmtPhone(el){
 async function submitForm(ev){
   ev.preventDefault();
   var f = ev.target.elements;
-  if(!f['consent'].checked) return;
+  if(!f['consent'].checked || !f['consentSched'].checked) return;
   var payload = {
     product:f['product'].value,
     name:f['name'].value.trim(), instagram:f['instagram'].value.trim(), phone:f['phone'].value.trim(),
     email:f['email'].value.trim(),
     date1:prefVal(1), date2:prefVal(2), date3:prefVal(3),
-    consent:f['consent'].checked
+    consent:f['consent'].checked,
+    consentSched:f['consentSched'].checked
   };
   var btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = '제출 중...';
