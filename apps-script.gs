@@ -11,7 +11,7 @@
  * (헤더가 코드와 다르면 1행이 자동으로 갱신됩니다 — 컬럼을 추가해도 시트를 비울 필요 없음)
  */
 
-var HEADERS = ['신청일시', '지원시술', '이름', '인스타그램', '휴대폰', '이메일', '방문희망일1', '방문희망일2', '방문희망일3', '2차활용동의', '일정규정동의', '촬영범위동의'];
+var HEADERS = ['신청일시', '지원시술', '이름', '인스타그램', '휴대폰', '이메일', '방문희망일1', '방문희망일2', '방문희망일3', '2차활용동의', '필수동의사항'];
 // 시술별 행 배경색 (구분용)
 var PRODUCT_COLORS = { '휴니드 스킨부스터': '#EAF1FB', '페이스코드': '#FCEFE3' };
 
@@ -48,8 +48,7 @@ function doPost(e) {
       d.date2 || '',
       d.date3 || '',
       d.consent ? '동의' : '미동의',
-      d.consentSched ? '동의' : '미동의',
-      d.consentFilm ? '동의' : '미동의'
+      d.consentSched ? '동의' : '미동의'
     ]);
     var color = PRODUCT_COLORS[d.product];
     if (color) sheet.getRange(sheet.getLastRow(), 1, 1, HEADERS.length).setBackground(color);
