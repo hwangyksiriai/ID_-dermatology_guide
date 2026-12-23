@@ -175,7 +175,7 @@
   .concept-text{ font-size:13.5px; line-height:1.85; color:var(--body); margin-bottom:14px; text-wrap:pretty; }
   .guide-steps{ display:flex; flex-direction:column; gap:9px; }
   .guide-step{ display:flex; gap:11px; align-items:baseline; }
-  .guide-n{ font-family:var(--serif); font-style:normal; font-size:13px; color:var(--accent); width:16px; flex-shrink:0; }
+  .guide-n{ font-family:var(--serif); font-style:normal; font-size:13px; color:var(--accent); width:18px; flex-shrink:0; white-space:nowrap; }
   .guide-text{ font-size:13px; line-height:1.6; color:var(--body); }
 
   /* COPYBOX */
@@ -238,6 +238,14 @@
   .sched li b{ color:var(--ink); font-weight:700; }
   .sched li.warn b{ color:#B4532A; }
   .sched p{ font-size:12.5px; line-height:1.7; color:var(--body); padding-top:12px; border-top:1px solid var(--line); text-wrap:pretty; }
+  .film{ border:1px solid #D9B5A3; background:#FBF1EC; border-radius:6px; padding:18px; margin-bottom:22px; }
+  .film-h{ font-size:14px; font-weight:800; color:#B4532A; margin-bottom:12px; }
+  .film ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .film li{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; line-height:1.6; color:var(--body); text-wrap:pretty; }
+  .film li .fi{ flex-shrink:0; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; margin-top:1px; }
+  .film li .fi.no{ background:#B4532A; color:#fff; }
+  .film li .fi.ok{ background:#5C7A4E; color:#fff; }
+  .film li b{ color:var(--ink); font-weight:700; }
   .legal{ font-size:11.5px; line-height:1.75; color:var(--muted); margin-top:18px; text-align:center; text-wrap:pretty; }
   .form-done{ display:none; text-align:center; padding:30px 8px; }
   .form-done .fd-check{ font-family:var(--serif); font-style:normal; font-size:48px; color:var(--accent); margin-bottom:14px; line-height:1; }
@@ -329,6 +337,7 @@
         <li>시술 후 <b>10일 이내</b> 업로드</li>
         <li>필수 해시태그 · 계정 멘션 포함</li>
         <li>2차 활용 동의 · 업로드 후 <b>3개월 유지</b></li>
+        <li>병원 내 촬영 범위 준수 — <b>시술실 촬영 불가</b> · 상담실은 <b>본인 얼굴만</b></li>
       </ul>
     </div>
   </div>
@@ -378,7 +387,7 @@
       <div class="diff-card">
         <span class="diff-tag">Point</span>
         <div class="diff-h">id <span class="dot">SRS-ai</span> 피부측정</div>
-        <p class="diff-p">기존 마크뷰 3D가 아닌 자체 <b>AI 시스템(id SRS-ai)</b>으로 정밀 측정. 데이터 기반 맞춤 진단의 전문성을 자연스럽게 보여줄 수 있습니다.</p>
+        <p class="diff-p">기존 마크뷰 3D가 아닌 자체 <b>AI 시스템(id SRS-ai)</b>으로 정밀 측정. 데이터 기반 맞춤 진단을 받은 경험을 본인의 이야기로 자연스럽게 전달해 주세요.</p>
         <a class="diff-link" href="https://www.junggi.co.kr/news/articleView.html?idxno=36868" target="_blank" rel="noopener">관련 보도 보기 ↗</a>
       </div>
     </div>
@@ -405,12 +414,12 @@
         </div>
       </details>
       <details class="acc-item">
-        <summary class="acc-header"><span class="acc-num">02</span><span class="acc-titles"><span class="acc-title">AI가 내 피부를 측정해준다고?</span><span class="acc-subtitle">피부측정 · 시술 브이로그</span></span><span class="vb-mark">+</span></summary>
+        <summary class="acc-header"><span class="acc-num">02</span><span class="acc-titles"><span class="acc-title">상담받고 알게 된 내 피부 이야기</span><span class="acc-subtitle">상담 경험 · 토크형</span></span><span class="vb-mark">+</span></summary>
         <div class="acc-panel">
-          <p class="concept-text">id SRS-ai 피부측정부터 상담, 시술까지의 과정을 브이로그로. 데이터 기반 맞춤 진단을 ID만의 차별점으로 자연스럽게 전달.</p>
+          <p class="concept-text">상담받는 내 모습(본인 얼굴)과 상담에서 새롭게 알게 된 내 피부 이야기를 담습니다. 병원 공간·시술 장면 대신 '내 경험' 중심으로 데이터 기반 맞춤 진단을 전달해 주세요.</p>
           <div class="guide-steps">
             <div class="guide-step"><span class="guide-n">01</span><span class="guide-text">"내 피부에 뭐가 필요한지 몰랐다"는 솔직한 공감 인트로</span></div>
-            <div class="guide-step"><span class="guide-n">02</span><span class="guide-text">내방 → AI 피부측정 → 맞춤 상담 → 시술 리얼 브이로그</span></div>
+            <div class="guide-step"><span class="guide-n">02</span><span class="guide-text">상담실에서는 본인 얼굴만 짧게 담고, 상담 내용은 병원 밖에서 토크로 정리</span></div>
             <div class="guide-step"><span class="guide-n">03</span><span class="guide-text">"측정해보니 내 피부가 이랬구나" 자연스러운 마무리</span></div>
           </div>
         </div>
@@ -442,7 +451,16 @@
 
   <!-- 05 필수 항목 -->
   <section class="block" id="musthave">
-    <div class="sec-head"><div class="top"><span class="no"></span><span class="label">Must-Haves</span></div><h2>필수 항목</h2><p class="sub">아래 항목은 꼭 포함해 주세요.</p></div>
+    <div class="sec-head"><div class="top"><span class="no"></span><span class="label">Must-Haves</span></div><h2>필수 항목</h2><p class="sub">아래 항목은 꼭 지켜 주세요.</p></div>
+    <div class="film" id="filmRule">
+      <div class="film-h">⚠ 병원 내 촬영 가능 범위</div>
+      <ul>
+        <li><span class="fi no">✕</span><span><b>시술실</b> — 휴대폰 반입이 금지되어 <b>촬영이 불가</b>합니다.</span></li>
+        <li><span class="fi no">✕</span><span><b>상담실 공간</b> — 상담실 내부·장비 등 <b>공간 촬영은 불가</b>합니다.</span></li>
+        <li><span class="fi ok">✓</span><span><b>상담받는 본인 얼굴</b> — 상담실에서는 <b>본인 얼굴만</b> 촬영 가능합니다.</span></li>
+        <li><span class="fi no">✕</span><span>원장님·직원·다른 고객이 화면에 <b>노출되지 않도록</b> 주의해 주세요.</span></li>
+      </ul>
+    </div>
     <div class="field-label">필수 해시태그 · 계정 멘션</div>
     <div class="copybox" style="padding:16px 18px;color:var(--muted);font-weight:600">추후 협의 후 안내드립니다.</div>
     <ul class="req-list">
@@ -476,6 +494,7 @@
           <li>타 병원·타 시술 비방</li>
           <li>시술가·이벤트 내용을 사실과 다르게 표기</li>
           <li>결과가 왜곡될 정도의 과한 보정·필터</li>
+          <li>시술실 촬영, 상담실 공간·장비 촬영 (상담실은 본인 얼굴만 가능)</li>
           <li>원장·직원·다른 환자가 동의 없이 식별되도록 노출</li>
         </ul>
       </div>
@@ -487,7 +506,7 @@
     <div class="sec-head"><div class="top"><span class="no"></span><span class="label">Apply</span></div><h2>캠페인 신청하기</h2></div>
     <div class="apply">
       <div id="formWrap">
-        <p class="apply-intro">마감 없이 <strong>상시 모집</strong>되며, 촬영·방문 일정은 선정 후 1:1로 협의합니다. 필수 동의사항(일정 변경·취소 규정, 2차 활용) 동의 후 제출이 가능하고, 선정 결과는 개별 안내드립니다.</p>
+        <p class="apply-intro">마감 없이 <strong>상시 모집</strong>되며, 촬영·방문 일정은 선정 후 1:1로 협의합니다. 필수 동의사항(일정 변경·취소 규정, 촬영 범위, 2차 활용) 동의 후 제출이 가능하고, 선정 결과는 개별 안내드립니다.</p>
         <form class="form" id="applyForm" onsubmit="submitForm(event)">
           <input type="hidden" name="product" value="휴니드 스킨부스터">
           <div class="field"><label>이름 <span class="star">*</span></label><input type="text" name="name" required autocomplete="name" placeholder="홍길동"></div>
@@ -515,6 +534,10 @@
           <label class="consent" for="consentSched">
             <input type="checkbox" id="consentSched" name="consentSched" onchange="consentToggle()">
             <span><b>[필수] 일정 변경·취소 규정 동의</b> — 위 필수 동의사항을 충분히 숙지했으며, 확정된 방문 일정을 준수하겠습니다.</span>
+          </label>
+          <label class="consent" for="consentFilm">
+            <input type="checkbox" id="consentFilm" name="consentFilm" onchange="consentToggle()">
+            <span><b>[필수] 병원 내 촬영 범위 동의</b> — 시술실은 휴대폰 반입·촬영이 불가하며, 상담실에서는 공간 촬영 없이 본인 얼굴만 촬영하겠습니다.</span>
           </label>
           <label class="consent" for="consent">
             <input type="checkbox" id="consent" name="consent" onchange="consentToggle()">
@@ -603,7 +626,8 @@ function prefVal(n){
   var f = document.getElementById('applyForm').elements, dv = f['d'+n].value, tv = f['t'+n].value;
   return dv && tv ? dv + ' ' + tv : '';
 }
-function consentToggle(){ document.getElementById('submitBtn').disabled = !(document.getElementById('consent').checked && document.getElementById('consentSched').checked); }
+var CONSENTS = ['consentSched', 'consentFilm', 'consent'];
+function consentToggle(){ document.getElementById('submitBtn').disabled = !CONSENTS.every(function(id){ return document.getElementById(id).checked; }); }
 function goApply(){ document.getElementById('apply').scrollIntoView({ behavior:'smooth', block:'start' }); }
 function fmtPhone(el){
   var v = el.value.replace(/\D/g,'').slice(0,11);
@@ -627,14 +651,15 @@ function fmtPhone(el){
 async function submitForm(ev){
   ev.preventDefault();
   var f = ev.target.elements;
-  if(!f['consent'].checked || !f['consentSched'].checked) return;
+  if(!CONSENTS.every(function(id){ return f[id].checked; })) return;
   var payload = {
     product:f['product'].value,
     name:f['name'].value.trim(), instagram:f['instagram'].value.trim(), phone:f['phone'].value.trim(),
     email:f['email'].value.trim(),
     date1:prefVal(1), date2:prefVal(2), date3:prefVal(3),
     consent:f['consent'].checked,
-    consentSched:f['consentSched'].checked
+    consentSched:f['consentSched'].checked,
+    consentFilm:f['consentFilm'].checked
   };
   var btn = document.getElementById('submitBtn');
   btn.disabled = true; btn.textContent = '제출 중...';
